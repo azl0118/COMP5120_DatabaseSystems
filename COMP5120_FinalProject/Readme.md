@@ -74,17 +74,16 @@ setup.
 ## Screenshots
 
 ### SQL Query Interface
-![SQL Query Interface](<img width="1495" height="647" alt="Screenshot 2026-12-05 153823" src="https://github.com/user-attachments/assets/a6a0e357-c8ff-4562-a939-dd00f4dfcbb9" />
-)
+![SQL Query Interface](ScreenShots/query-interface.png)
 
 ### Customer Sales Analysis
-![Customer Sales](screenshots/customer-sales.png)
+![Customer Sales](ScreenShots/customer-sales.png)
 
 ### Employee Sales Analysis
-![Employee Sales](screenshots/employee-sales.png)
+![Employee Sales](ScreenShots/employee-sales.png)
 
 ### Shipping Information
-![Shipping Results](screenshots/shipping-results.png)
+![Shipping Results](ScreenShots/shipping-results.png)
 
-### Database Setup
-![Database Setup](screenshots/database-setup.png)
+### SQL Query Results
+![SQL Query Results](ScreenShots/query-results.png)
