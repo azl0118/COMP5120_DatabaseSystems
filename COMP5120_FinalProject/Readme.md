@@ -77,7 +77,7 @@ setup.
 ![SQL Query Interface](ScreenShots/query-interface.png)
 
 ### Customer Sales Analysis
-![Customer Sales](ScreenShots/customer-sales.png)
+![Customer Sales](ScreenShots/customers-sales.png)
 
 ### Employee Sales Analysis
 ![Employee Sales](ScreenShots/employee-sales.png)
