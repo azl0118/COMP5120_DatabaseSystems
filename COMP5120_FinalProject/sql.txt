@@ -1,0 +1,327 @@
+COMP 5120 - Term Project
+Adam Lee (azl0118)
+SQL queries and results
+Results cross-checked against setup.sql; unordered rows may vary.
+
+Query 1
+SELECT DISTINCT s.CategoryName
+FROM db_subject s
+JOIN db_book b ON s.SubjectID = b.SubjectID
+JOIN db_supplier p ON b.SupplierID = p.SupplierID
+WHERE p.CompanyName = 'supplier2';
+
+2 row(s) retrieved.
+CategoryName
+category1
+category2
+
+-----------------------------------------------------------------
+
+Query 2
+SELECT b.Title, b.UnitPrice
+FROM db_book b
+JOIN db_supplier s ON b.SupplierID = s.SupplierID
+WHERE s.CompanyName = 'supplier3'
+AND b.UnitPrice = (
+    SELECT MAX(b2.UnitPrice) FROM db_book b2
+    WHERE b2.SupplierID = s.SupplierID
+);
+
+1 row(s) retrieved.
+Title | UnitPrice
+book7 | 56.90
+
+-----------------------------------------------------------------
+
+Query 3
+SELECT DISTINCT b.Title
+FROM db_book b
+JOIN db_order_detail d ON b.BookID = d.BookID
+JOIN db_order o ON d.OrderID = o.OrderID
+JOIN db_customer c ON o.CustomerID = c.CustomerID
+WHERE c.LastName = 'lastname1'
+AND c.FirstName = 'firstname1'
+ORDER BY b.Title;
+
+4 row(s) retrieved.
+Title
+book1
+book4
+book6
+book7
+
+-----------------------------------------------------------------
+
+Query 4
+SELECT Title
+FROM db_book
+WHERE Quantity > 10;
+
+3 row(s) retrieved.
+Title
+book4
+book6
+book7
+
+-----------------------------------------------------------------
+
+Query 5
+SELECT SUM(b.UnitPrice * d.Quantity) AS TotalPrice
+FROM db_book b
+JOIN db_order_detail d ON b.BookID = d.BookID
+JOIN db_order o ON d.OrderID = o.OrderID
+JOIN db_customer c ON o.CustomerID = c.CustomerID
+WHERE c.LastName = 'lastname1'
+AND c.FirstName = 'firstname1';
+
+1 row(s) retrieved.
+TotalPrice
+266.96
+
+-----------------------------------------------------------------
+
+Query 6
+SELECT c.LastName, c.FirstName
+FROM db_customer c
+JOIN db_order o ON c.CustomerID = o.CustomerID
+JOIN db_order_detail d ON o.OrderID = d.OrderID
+JOIN db_book b ON d.BookID = b.BookID
+GROUP BY c.CustomerID, c.LastName, c.FirstName
+HAVING SUM(b.UnitPrice * d.Quantity) < 80;
+
+2 row(s) retrieved.
+LastName | FirstName
+lastname2 | firstname2
+lastname3 | firstname3
+
+-----------------------------------------------------------------
+
+Query 7
+SELECT b.Title
+FROM db_book b
+JOIN db_supplier s ON b.SupplierID = s.SupplierID
+WHERE s.CompanyName = 'supplier2';
+
+2 row(s) retrieved.
+Title
+book3
+book5
+
+-----------------------------------------------------------------
+
+Query 8
+SELECT c.LastName, c.FirstName,
+       SUM(b.UnitPrice * d.Quantity) AS TotalPrice
+FROM db_customer c
+JOIN db_order o ON c.CustomerID = o.CustomerID
+JOIN db_order_detail d ON o.OrderID = d.OrderID
+JOIN db_book b ON d.BookID = b.BookID
+GROUP BY c.CustomerID, c.LastName, c.FirstName
+ORDER BY TotalPrice DESC;
+
+4 row(s) retrieved.
+LastName | FirstName | TotalPrice
+lastname4 | firstname4 | 296.38
+lastname1 | firstname1 | 266.96
+lastname2 | firstname2 | 78.90
+lastname3 | firstname3 | 12.34
+
+-----------------------------------------------------------------
+
+Query 9
+SELECT b.Title, s.ShpperName AS ShipperName
+FROM db_book b
+JOIN db_order_detail d ON b.BookID = d.BookID
+JOIN db_order o ON d.OrderID = o.OrderID
+JOIN db_shipper s ON o.ShipperID = s.ShipperID
+WHERE DATE(o.ShippedDate) = '2016-08-04';
+
+5 row(s) retrieved.
+Title | ShipperName
+book1 | shipper1
+book3 | shipper1
+book4 | shipper1
+book5 | shipper2
+book7 | shipper1
+
+-----------------------------------------------------------------
+
+Query 10
+SELECT DISTINCT b.Title
+FROM db_book b
+JOIN db_order_detail d ON b.BookID = d.BookID
+JOIN db_order o ON d.OrderID = o.OrderID
+JOIN db_customer c ON o.CustomerID = c.CustomerID
+WHERE c.LastName = 'lastname1'
+AND c.FirstName = 'firstname1'
+INTERSECT
+SELECT DISTINCT b.Title
+FROM db_book b
+JOIN db_order_detail d ON b.BookID = d.BookID
+JOIN db_order o ON d.OrderID = o.OrderID
+JOIN db_customer c ON o.CustomerID = c.CustomerID
+WHERE c.LastName = 'lastname4'
+AND c.FirstName = 'firstname4';
+
+3 row(s) retrieved.
+Title
+book1
+book4
+book7
+
+-----------------------------------------------------------------
+
+Query 11
+SELECT DISTINCT b.Title
+FROM db_book b
+JOIN db_order_detail d ON b.BookID = d.BookID
+JOIN db_order o ON d.OrderID = o.OrderID
+JOIN db_employee e ON o.EmployeeID = e.EmployeeID
+WHERE e.LastName = 'lastname6'
+AND e.FirstName = 'firstname6'
+ORDER BY b.Title;
+
+5 row(s) retrieved.
+Title
+book1
+book3
+book4
+book6
+book7
+
+-----------------------------------------------------------------
+
+Query 12
+SELECT b.Title, SUM(d.Quantity) AS TotalQuantity
+FROM db_book b
+JOIN db_order_detail d ON b.BookID = d.BookID
+GROUP BY b.BookID, b.Title
+ORDER BY TotalQuantity ASC;
+
+6 row(s) retrieved.
+Title | TotalQuantity
+book5 | 1
+book3 | 2
+book4 | 2
+book6 | 2
+book7 | 4
+book1 | 6
+
+-----------------------------------------------------------------
+
+Query 13
+SELECT c.LastName, c.FirstName
+FROM db_customer c
+JOIN db_order o ON c.CustomerID = o.CustomerID
+JOIN db_order_detail d ON o.OrderID = d.OrderID
+GROUP BY c.CustomerID, c.LastName, c.FirstName
+HAVING SUM(d.Quantity) >= 2;
+
+2 row(s) retrieved.
+LastName | FirstName
+lastname1 | firstname1
+lastname4 | firstname4
+
+-----------------------------------------------------------------
+
+Query 14
+SELECT DISTINCT c.LastName, c.FirstName, b.Title
+FROM db_customer c
+JOIN db_order o ON c.CustomerID = o.CustomerID
+JOIN db_order_detail d ON o.OrderID = d.OrderID
+JOIN db_book b ON d.BookID = b.BookID
+JOIN db_subject s ON b.SubjectID = s.SubjectID
+WHERE s.CategoryName IN ('category3', 'category4')
+ORDER BY c.LastName, c.FirstName, b.Title;
+
+3 row(s) retrieved.
+LastName | FirstName | Title
+lastname1 | firstname1 | book6
+lastname1 | firstname1 | book7
+lastname4 | firstname4 | book7
+
+-----------------------------------------------------------------
+
+Query 15
+SELECT DISTINCT c.LastName, c.FirstName
+FROM db_customer c
+JOIN db_order o ON c.CustomerID = o.CustomerID
+JOIN db_order_detail d ON o.OrderID = d.OrderID
+JOIN db_book b ON d.BookID = b.BookID
+WHERE b.Author = 'author1'
+ORDER BY c.LastName, c.FirstName;
+
+3 row(s) retrieved.
+LastName | FirstName
+lastname1 | firstname1
+lastname3 | firstname3
+lastname4 | firstname4
+
+-----------------------------------------------------------------
+
+Query 16
+SELECT e.LastName, e.FirstName,
+       COALESCE(SUM(b.UnitPrice * d.Quantity), 0) AS TotalSales
+FROM db_employee e
+LEFT JOIN db_order o ON e.EmployeeID = o.EmployeeID
+LEFT JOIN db_order_detail d ON o.OrderID = d.OrderID
+LEFT JOIN db_book b ON d.BookID = b.BookID
+GROUP BY e.EmployeeID, e.LastName, e.FirstName;
+
+3 row(s) retrieved.
+LastName | FirstName | TotalSales
+lastname5 | firstname5 | 162.82
+lastname6 | firstname6 | 491.76
+lastname6 | firstname9 | 0
+
+-----------------------------------------------------------------
+
+Query 17
+SELECT b.Title, SUM(d.Quantity) AS TotalQuantity
+FROM db_book b
+JOIN db_order_detail d ON b.BookID = d.BookID
+JOIN db_order o ON d.OrderID = o.OrderID
+WHERE o.OrderDate <= '2016-08-04'
+AND (o.ShippedDate IS NULL OR o.ShippedDate > '2016-08-04')
+GROUP BY b.BookID, b.Title
+ORDER BY b.Title;
+
+3 row(s) retrieved.
+Title | TotalQuantity
+book1 | 3
+book6 | 2
+book7 | 3
+
+-----------------------------------------------------------------
+
+Query 18
+SELECT c.LastName, c.FirstName,
+       SUM(d.Quantity) AS TotalQuantity
+FROM db_customer c
+JOIN db_order o ON c.CustomerID = o.CustomerID
+JOIN db_order_detail d ON o.OrderID = d.OrderID
+GROUP BY c.CustomerID, c.LastName, c.FirstName
+HAVING SUM(d.Quantity) > 1
+ORDER BY TotalQuantity DESC;
+
+2 row(s) retrieved.
+LastName | FirstName | TotalQuantity
+lastname1 | firstname1 | 9
+lastname4 | firstname4 | 6
+
+-----------------------------------------------------------------
+
+Query 19
+SELECT c.LastName, c.FirstName, c.Phone
+FROM db_customer c
+JOIN db_order o ON c.CustomerID = o.CustomerID
+JOIN db_order_detail d ON o.OrderID = d.OrderID
+GROUP BY c.CustomerID, c.LastName, c.FirstName, c.Phone
+HAVING SUM(d.Quantity) > 3;
+
+2 row(s) retrieved.
+LastName | FirstName | Phone
+lastname1 | firstname1 | 334-001-001
+lastname4 | firstname4 | 334-004-004
+
+-----------------------------------------------------------------

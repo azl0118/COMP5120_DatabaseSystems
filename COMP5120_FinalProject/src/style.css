@@ -1,0 +1,154 @@
+/* general page styling */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    color: #333333;
+}
+
+/* website header */
+header {
+    background-color: #03244d;
+    color: white;
+    padding: 25px;
+    text-align: center;
+    border-bottom: 5px solid #dd550c;
+}
+
+header h1 {
+    margin: 0 0 10px;
+}
+
+header p {
+    margin: 5px;
+}
+
+/* main content */
+main {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+/* content panels */
+.panel {
+    background-color: white;
+    padding: 25px;
+    margin-bottom: 20px;
+    border-radius: 6px;
+    border: 1px solid #dddddd;
+}
+
+h2 {
+    color: #03244d;
+    margin-top: 0;
+}
+
+/* sql input box */
+textarea {
+    width: 100%;
+    min-height: 180px;
+    padding: 15px;
+    font-family: Consolas, monospace;
+    font-size: 15px;
+    border: 1px solid #aaaaaa;
+    border-radius: 4px;
+    resize: vertical;
+}
+
+/* buttons */
+.buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+button,
+.clear-button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 4px;
+    font-size: 15px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+button {
+    background-color: #dd550c;
+    color: white;
+}
+
+button:hover {
+    background-color: #b84408;
+}
+
+.clear-button {
+    background-color: #03244d;
+    color: white;
+}
+
+.clear-button:hover {
+    background-color: #174474;
+}
+
+/* query result table */
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 12px;
+    border: 1px solid #dddddd;
+    text-align: left;
+}
+
+th {
+    background-color: #03244d;
+    color: white;
+}
+
+tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+tr:hover {
+    background-color: #eeeeee;
+}
+
+/* success messages */
+.success {
+    background-color: #e8f5e9;
+    color: #256029;
+    border: 1px solid #81c784;
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 4px;
+}
+
+/* error messages */
+.error {
+    background-color: #ffebee;
+    color: #b71c1c;
+    border: 1px solid #ef9a9a;
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 4px;
+}
+
+/* website footer */
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #666666;
+    font-size: 14px;
+}
