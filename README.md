@@ -46,3 +46,34 @@ Focuses on database indexing structures and efficient data retrieval techniques.
 - Tree height and structural changes.
 - Linear hashing and overflow bucket management.
 - Disk I/O costs and search performance.
+
+
+## Final Project - Bookstore Database System
+
+The final project is a web-based bookstore database system developed using PHP, MySQL, HTML, and CSS. The application provides an interactive SQL query interface that allows users to execute SQL statements and view database results dynamically through a web browser.
+
+### Project Features
+
+- Relational database design with eight interconnected tables
+- Web-based SQL query execution
+- Dynamic query result tables
+- SQL error handling and execution feedback
+- Complex queries using joins, subqueries, aggregate functions, and set operations
+- Database connectivity using PHP and MySQL
+- Deployment on Auburn University's web server
+
+### Technologies Used
+
+- MySQL
+- SQL
+- PHP
+- HTML
+- CSS
+- MySQL Workbench
+- WinSCP
+
+### Project Repository
+
+[Bookstore Database System](./COMP5120_FinalProject)
+
+The project folder contains the source code, database setup script, SQL queries, and documentation for configuring and running the application.
