@@ -25,8 +25,7 @@ Designed a conceptual database schema for the Alabama Department of Transportati
 
 Explored foreign key constraints, referential integrity, database schema architecture, and data independence. Developed SQL queries using supplier and parts databases and relational algebra expressions to retrieve and filter employee and company information.
 
-
-**Homework 3 - Database Storage and Buffer Management
+**Homework 3 - Database Storage and Buffer Management**
 
 Explores physical database storage, file organization, and memory management techniques.
 
@@ -37,7 +36,7 @@ Explores physical database storage, file organization, and memory management tec
 - Buffer pool management and sequential flooding.
 - Pin counts and buffer frame management.
 
-**Homework 4 - Database Indexing and Hashing (Coming Soon)
+**Homework 4 - Database Indexing and Hashing (Coming Soon)**
 
 Focuses on database indexing structures and efficient data retrieval techniques.
 
